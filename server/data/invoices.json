@@ -1,0 +1,115 @@
+{
+  "invoices": [
+    {
+      "id": "1768898686279",
+      "invoiceNumber": "INV-00046",
+      "referenceNumber": "",
+      "date": "2026-01-20",
+      "dueDate": "2026-02-19",
+      "customerId": "17",
+      "customerName": "Jagtap pvrt limited",
+      "billingAddress": {
+        "street": "flat No. 605, B wing ,Ganesh Galaxy, Dattangar, Aambegaoun, pune.",
+        "city": "pune",
+        "state": "Maharashtra",
+        "country": "India",
+        "pincode": "411046"
+      },
+      "shippingAddress": {
+        "street": "flat No. 605, B wing ,Ganesh Galaxy, Dattangar, Aambegaoun, pune.",
+        "city": "pune",
+        "state": "Maharashtra",
+        "country": "India",
+        "pincode": "411046"
+      },
+      "salesperson": "",
+      "placeOfSupply": "",
+      "paymentTerms": "Net 30",
+      "items": [
+        {
+          "id": "1",
+          "itemId": "1768892642231",
+          "name": "mouse",
+          "description": "best price",
+          "quantity": 1,
+          "unit": "",
+          "rate": 2000,
+          "discount": 0,
+          "discountType": "percentage",
+          "tax": 12,
+          "taxName": "GST12",
+          "amount": 2000
+        }
+      ],
+      "subTotal": 2000,
+      "shippingCharges": 0,
+      "cgst": 120,
+      "sgst": 120,
+      "igst": 0,
+      "adjustment": 0,
+      "total": 2240,
+      "amountPaid": 1740,
+      "balanceDue": 500,
+      "customerNotes": "Looking forward for your business.",
+      "termsAndConditions": "",
+      "status": "PARTIALLY_PAID",
+      "sourceType": "quote",
+      "sourceId": "1768898663822",
+      "sourceNumber": "QT-000024",
+      "pdfTemplate": "Standard Template",
+      "createdAt": "2026-01-20T08:44:46.279Z",
+      "updatedAt": "2026-01-20T09:16:56.828Z",
+      "createdBy": "Admin User",
+      "payments": [
+        {
+          "id": "1768898759749",
+          "date": "2026-01-20T08:45:00.000Z",
+          "amount": 1000,
+          "paymentMode": "cash",
+          "reference": "",
+          "notes": ""
+        },
+        {
+          "id": "pr-1768900022695",
+          "date": "2026-01-20",
+          "amount": 240,
+          "paymentMode": "Bank Transfer",
+          "reference": "",
+          "notes": ""
+        },
+        {
+          "id": "1768900616828",
+          "date": "2026-01-20T09:16:00.000Z",
+          "amount": 500,
+          "paymentMode": "bank_transfer",
+          "reference": "",
+          "notes": ""
+        }
+      ],
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-01-20T08:44:46.279Z",
+          "action": "created",
+          "description": "Invoice created from Quote QT-000024",
+          "user": "Admin User"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-01-20T08:45:59.749Z",
+          "action": "payment_recorded",
+          "description": "Payment of ₹1,000 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "3",
+          "timestamp": "2026-01-20T09:16:56.828Z",
+          "action": "payment_recorded",
+          "description": "Payment of ₹500 recorded",
+          "user": "Admin User"
+        }
+      ]
+    }
+  ],
+  "nextInvoiceNumber": 47
+}

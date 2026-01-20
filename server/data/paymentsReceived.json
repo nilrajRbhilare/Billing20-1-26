@@ -1,0 +1,140 @@
+{
+  "paymentsReceived": [
+    {
+      "id": "pr-1768898759751",
+      "paymentNumber": "61",
+      "date": "2026-01-20",
+      "referenceNumber": "",
+      "customerId": "17",
+      "customerName": "Jagtap pvrt limited",
+      "customerEmail": "",
+      "invoices": [
+        {
+          "invoiceId": "1768898686279",
+          "invoiceNumber": "INV-00046",
+          "invoiceDate": "2026-01-20",
+          "invoiceAmount": 2240,
+          "amountDue": 1240,
+          "paymentAmount": 1000
+        }
+      ],
+      "mode": "cash",
+      "depositTo": "Petty Cash",
+      "amount": 1000,
+      "unusedAmount": 0,
+      "bankCharges": 0,
+      "tax": "",
+      "taxAmount": 0,
+      "notes": "Payment for INV-00046",
+      "attachments": [],
+      "sendThankYou": false,
+      "status": "PAID",
+      "paymentType": "invoice_payment",
+      "placeOfSupply": "",
+      "descriptionOfSupply": "",
+      "amountInWords": "Indian Rupee One Thousand Only",
+      "journalEntries": [],
+      "createdAt": "2026-01-20T08:45:59.749Z"
+    },
+    {
+      "id": "pr-1768900022695",
+      "organizationId": "1",
+      "paymentNumber": "62",
+      "date": "2026-01-20",
+      "customerId": "17",
+      "customerName": "Jagtap pvrt limited",
+      "customerEmail": "shivamjagtap@gmail.com",
+      "mode": "Bank Transfer",
+      "depositTo": "Petty Cash",
+      "referenceNumber": "",
+      "amount": 240,
+      "unusedAmount": 0,
+      "notes": "",
+      "sendThankYou": false,
+      "status": "PAID",
+      "placeOfSupply": "27 - Maharashtra",
+      "invoices": [
+        {
+          "invoiceId": "1768898686279",
+          "invoiceNumber": "INV-00046",
+          "invoiceDate": "2026-01-20",
+          "invoiceAmount": 2240,
+          "balanceDue": 1240,
+          "paymentAmount": 240,
+          "paymentReceivedDate": "2026-01-20"
+        }
+      ],
+      "customerSnapshot": {
+        "customerId": "17",
+        "customerName": "Jagtap pvrt limited",
+        "displayName": "Jagtap pvrt limited",
+        "companyName": "Jagtap pvrt limited",
+        "email": "shivamjagtap@gmail.com",
+        "phone": "8379090024",
+        "billingAddress": {
+          "street": "flat No. 605, B wing ,Ganesh Galaxy, Dattangar, Aambegaoun, pune.",
+          "city": "pune",
+          "state": "Maharashtra",
+          "country": "India",
+          "pincode": "411046"
+        },
+        "shippingAddress": {
+          "street": "flat No. 605, B wing ,Ganesh Galaxy, Dattangar, Aambegaoun, pune.",
+          "city": "pune",
+          "state": "Maharashtra",
+          "country": "India",
+          "pincode": "411046"
+        },
+        "gstTreatment": "Registered Business - Regular",
+        "taxPreference": "taxable",
+        "gstin": "27AAGCA4900Q1ZE",
+        "placeOfSupply": "27 - Maharashtra",
+        "pan": "ABCDE1234F",
+        "exemptionReason": "",
+        "currency": "INR",
+        "paymentTerms": "net_15",
+        "priceList": "",
+        "snapshotDate": "2026-01-20T09:03:44.614Z"
+      },
+      "amountInWords": "Indian Rupee Two Hundred Forty Only",
+      "createdAt": "2026-01-20T09:07:02.691Z"
+    },
+    {
+      "id": "pr-1768900616832",
+      "paymentNumber": "63",
+      "date": "2026-01-20",
+      "referenceNumber": "",
+      "customerId": "17",
+      "customerName": "Jagtap pvrt limited",
+      "customerEmail": "",
+      "invoices": [
+        {
+          "invoiceId": "1768898686279",
+          "invoiceNumber": "INV-00046",
+          "invoiceDate": "2026-01-20",
+          "invoiceAmount": 2240,
+          "amountDue": 500,
+          "paymentAmount": 500
+        }
+      ],
+      "mode": "bank_transfer",
+      "depositTo": "Petty Cash",
+      "amount": 500,
+      "unusedAmount": 0,
+      "bankCharges": 0,
+      "tax": "",
+      "taxAmount": 0,
+      "notes": "Payment for INV-00046",
+      "attachments": [],
+      "sendThankYou": false,
+      "status": "PAID",
+      "paymentType": "invoice_payment",
+      "placeOfSupply": "",
+      "descriptionOfSupply": "",
+      "amountInWords": "Indian Rupee Five Hundred Only",
+      "journalEntries": [],
+      "createdAt": "2026-01-20T09:16:56.828Z"
+    }
+  ],
+  "nextPaymentNumber": 64
+}
