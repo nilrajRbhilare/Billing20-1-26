@@ -43,6 +43,17 @@
       "customBody": "<p>Hi Jagtap pvrt limited,</p><p>Your account has been successfully created.</p>",
       "sendMode": "immediate",
       "createdAt": "2026-01-20T07:14:55.880Z"
+    },
+    {
+      "id": "89a471ae-46c9-428b-b6af-77786c29f21f",
+      "customerId": "18",
+      "recipients": [
+        "rajkumar@gmail.com"
+      ],
+      "customSubject": "Welcome to Cybaem Tech",
+      "customBody": "<p>Hi raj traders,</p><p>Your account has been successfully created.</p>",
+      "sendMode": "immediate",
+      "createdAt": "2026-01-21T06:16:01.890Z"
     }
   ]
 }

@@ -950,7 +950,8 @@ export default function Estimates() {
     return matchesSearch && matchesStatus;
   });
 
-  const { currentPage, totalPages, totalItems, itemsPerPage, paginatedItems, goToPage } = usePagination<Quote>(filteredQuotes, 10);
+  const { currentPage, totalPages, totalItems, itemsPerPage, paginatedItems: rawPaginatedItems, goToPage } = usePagination<Quote>(filteredQuotes, 10);
+  const displayQuotes = (rawPaginatedItems || []) as Quote[];
 
   return (
     <div className="flex h-screen w-full overflow-hidden bg-slate-50">
@@ -1151,7 +1152,7 @@ export default function Estimates() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
-                      {paginatedItems.map((quote) => (
+                      {displayQuotes.map((quote: Quote) => (
                         <tr
                           key={quote.id}
                           className={`hover:bg-slate-50/80 dark:hover:bg-slate-800/50 cursor-pointer transition-colors ${selectedQuote?.id === quote.id ? 'bg-blue-50/50 dark:bg-blue-900/10' : ''

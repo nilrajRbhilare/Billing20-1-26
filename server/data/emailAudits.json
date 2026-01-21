@@ -270,6 +270,19 @@
       "sentAt": "2026-01-20T07:15:00.915Z",
       "providerMessageId": "mock-1768893300914-r1bxwm5",
       "providerResponse": "\"250 2.0.0 OK (Mock)\""
+    },
+    {
+      "id": "e4497d30-2ae3-4fa8-bcda-48a4a7957110",
+      "triggerId": "89a471ae-46c9-428b-b6af-77786c29f21f",
+      "toAddresses": "[\"rajkumar@gmail.com\"]",
+      "subject": "Welcome to Cybaem Tech",
+      "status": "sent",
+      "attempts": 0,
+      "createdAt": "2026-01-21T06:16:06.935Z",
+      "updatedAt": "2026-01-21T06:16:06.942Z",
+      "sentAt": "2026-01-21T06:16:06.942Z",
+      "providerMessageId": "mock-1768976166940-fly3g2j",
+      "providerResponse": "\"250 2.0.0 OK (Mock)\""
     }
   ]
 }

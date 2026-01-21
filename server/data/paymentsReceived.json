@@ -1,45 +1,9 @@
 {
   "paymentsReceived": [
     {
-      "id": "pr-1768898759751",
-      "paymentNumber": "61",
-      "date": "2026-01-20",
-      "referenceNumber": "",
-      "customerId": "17",
-      "customerName": "Jagtap pvrt limited",
-      "customerEmail": "",
-      "invoices": [
-        {
-          "invoiceId": "1768898686279",
-          "invoiceNumber": "INV-00046",
-          "invoiceDate": "2026-01-20",
-          "invoiceAmount": 2240,
-          "amountDue": 1240,
-          "paymentAmount": 1000
-        }
-      ],
-      "mode": "cash",
-      "depositTo": "Petty Cash",
-      "amount": 1000,
-      "unusedAmount": 0,
-      "bankCharges": 0,
-      "tax": "",
-      "taxAmount": 0,
-      "notes": "Payment for INV-00046",
-      "attachments": [],
-      "sendThankYou": false,
-      "status": "PAID",
-      "paymentType": "invoice_payment",
-      "placeOfSupply": "",
-      "descriptionOfSupply": "",
-      "amountInWords": "Indian Rupee One Thousand Only",
-      "journalEntries": [],
-      "createdAt": "2026-01-20T08:45:59.749Z"
-    },
-    {
-      "id": "pr-1768900022695",
+      "id": "pr-1768907071669",
       "organizationId": "1",
-      "paymentNumber": "62",
+      "paymentNumber": "69",
       "date": "2026-01-20",
       "customerId": "17",
       "customerName": "Jagtap pvrt limited",
@@ -47,20 +11,29 @@
       "mode": "Bank Transfer",
       "depositTo": "Petty Cash",
       "referenceNumber": "",
-      "amount": 240,
-      "unusedAmount": 0,
+      "amount": 340000,
+      "unusedAmount": 100640,
       "notes": "",
       "sendThankYou": false,
       "status": "PAID",
       "placeOfSupply": "27 - Maharashtra",
       "invoices": [
         {
-          "invoiceId": "1768898686279",
-          "invoiceNumber": "INV-00046",
+          "invoiceId": "1768906750233",
+          "invoiceNumber": "INV-00049",
           "invoiceDate": "2026-01-20",
-          "invoiceAmount": 2240,
-          "balanceDue": 1240,
-          "paymentAmount": 240,
+          "invoiceAmount": 3360,
+          "balanceDue": 3360,
+          "paymentAmount": 3360,
+          "paymentReceivedDate": "2026-01-20"
+        },
+        {
+          "invoiceId": "1768906699604",
+          "invoiceNumber": "INV-00048",
+          "invoiceDate": "2026-01-20",
+          "invoiceAmount": 236000,
+          "balanceDue": 236000,
+          "paymentAmount": 236000,
           "paymentReceivedDate": "2026-01-20"
         }
       ],
@@ -94,47 +67,74 @@
         "currency": "INR",
         "paymentTerms": "net_15",
         "priceList": "",
-        "snapshotDate": "2026-01-20T09:03:44.614Z"
+        "snapshotDate": "2026-01-20T11:00:30.263Z"
       },
-      "amountInWords": "Indian Rupee Two Hundred Forty Only",
-      "createdAt": "2026-01-20T09:07:02.691Z"
+      "amountInWords": "Indian Rupee Three Lakh Forty Thousand Only",
+      "createdAt": "2026-01-20T11:04:31.669Z"
     },
     {
-      "id": "pr-1768900616832",
-      "paymentNumber": "63",
-      "date": "2026-01-20",
-      "referenceNumber": "",
-      "customerId": "17",
-      "customerName": "Jagtap pvrt limited",
-      "customerEmail": "",
-      "invoices": [
-        {
-          "invoiceId": "1768898686279",
-          "invoiceNumber": "INV-00046",
-          "invoiceDate": "2026-01-20",
-          "invoiceAmount": 2240,
-          "amountDue": 500,
-          "paymentAmount": 500
-        }
-      ],
-      "mode": "bank_transfer",
+      "id": "pr-1768976544435",
+      "organizationId": "1",
+      "paymentNumber": "70",
+      "date": "2026-01-21",
+      "customerId": "18",
+      "customerName": "raj traders",
+      "customerEmail": "rajkumar@gmail.com",
+      "mode": "Bank Transfer",
       "depositTo": "Petty Cash",
-      "amount": 500,
-      "unusedAmount": 0,
-      "bankCharges": 0,
-      "tax": "",
-      "taxAmount": 0,
-      "notes": "Payment for INV-00046",
-      "attachments": [],
+      "referenceNumber": "",
+      "amount": 100000,
+      "unusedAmount": 29200,
+      "notes": "",
       "sendThankYou": false,
       "status": "PAID",
-      "paymentType": "invoice_payment",
-      "placeOfSupply": "",
-      "descriptionOfSupply": "",
-      "amountInWords": "Indian Rupee Five Hundred Only",
-      "journalEntries": [],
-      "createdAt": "2026-01-20T09:16:56.828Z"
+      "placeOfSupply": "27 - Maharashtra",
+      "invoices": [
+        {
+          "invoiceId": "1768976457144",
+          "invoiceNumber": "INV-00051",
+          "invoiceDate": "2026-01-21",
+          "invoiceAmount": 70800,
+          "balanceDue": 70800,
+          "paymentAmount": 70800,
+          "paymentReceivedDate": "2026-01-21"
+        }
+      ],
+      "customerSnapshot": {
+        "customerId": "18",
+        "customerName": "raj traders",
+        "displayName": "raj traders",
+        "companyName": "raj traders",
+        "email": "rajkumar@gmail.com",
+        "phone": "8976223312",
+        "billingAddress": {
+          "street": "flat No. 605, B wing ,Ganesh Galaxy, Dattangar, Aambegaoun, pune.",
+          "city": "pune",
+          "state": "Maharashtra",
+          "country": "India",
+          "pincode": "411046"
+        },
+        "shippingAddress": {
+          "street": "flat No. 605, B wing ,Ganesh Galaxy, Dattangar, Aambegaoun, pune.",
+          "city": "pune",
+          "state": "Maharashtra",
+          "country": "India",
+          "pincode": "411046"
+        },
+        "gstTreatment": "Registered Business - Regular",
+        "taxPreference": "taxable",
+        "gstin": "27AAGCA4900Q1ZE",
+        "placeOfSupply": "27 - Maharashtra",
+        "pan": "ABCDE1234F",
+        "exemptionReason": "",
+        "currency": "INR",
+        "paymentTerms": "due_on_receipt",
+        "priceList": "",
+        "snapshotDate": "2026-01-21T06:21:24.443Z"
+      },
+      "amountInWords": "Indian Rupee One Lakh Only",
+      "createdAt": "2026-01-21T06:22:24.435Z"
     }
   ],
-  "nextPaymentNumber": 64
+  "nextPaymentNumber": 71
 }

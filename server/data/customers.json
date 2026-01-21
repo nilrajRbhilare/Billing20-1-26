@@ -1,18 +1,18 @@
 {
   "customers": [
     {
-      "id": "17",
-      "name": "Jagtap pvrt limited",
-      "displayName": "Jagtap pvrt limited",
-      "companyName": "Jagtap pvrt limited",
-      "email": "shivamjagtap@gmail.com",
-      "phone": "8379090024",
-      "workPhone": "8379090024",
-      "mobile": "8379090022",
+      "id": "18",
+      "name": "raj traders",
+      "displayName": "raj traders",
+      "companyName": "raj traders",
+      "email": "rajkumar@gmail.com",
+      "phone": "8976223312",
+      "workPhone": "8976223312",
+      "mobile": "",
       "gstTreatment": "Registered Business - Regular",
       "gstin": "27AAGCA4900Q1ZE",
       "receivables": "0.00",
-      "avatar": "JA",
+      "avatar": "RA",
       "pan": "ABCDE1234F",
       "customerType": "business",
       "status": "active",
@@ -31,7 +31,7 @@
         "pincode": "411046"
       },
       "currency": "INR",
-      "paymentTerms": "net_15",
+      "paymentTerms": "due_on_receipt",
       "placeOfSupply": "27 - Maharashtra",
       "taxPreference": "taxable",
       "exemptionReason": "",
@@ -39,10 +39,10 @@
       "contactPersons": [
         {
           "salutation": "mr",
-          "firstName": "shivam",
-          "lastName": "jagtap",
-          "email": "shivam@gmail.com",
-          "workPhone": "73735335889",
+          "firstName": "raj",
+          "lastName": "kumar",
+          "email": "raj@gmail.com",
+          "workPhone": "99991234",
           "mobile": ""
         }
       ],
@@ -52,8 +52,8 @@
         "paymentReceipts": false,
         "portalNotifications": false
       },
-      "createdAt": "2026-01-20T07:14:55.865Z"
+      "createdAt": "2026-01-21T06:16:01.885Z"
     }
   ],
-  "nextCustomerId": 18
+  "nextCustomerId": 19
 }

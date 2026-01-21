@@ -905,7 +905,8 @@ export default function PurchaseOrders() {
     po.referenceNumber?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const { currentPage, totalPages, totalItems, itemsPerPage, paginatedItems, goToPage } = usePagination<PurchaseOrder>(filteredPOs, 10);
+  const { currentPage, totalPages, totalItems, itemsPerPage, paginatedItems: rawPaginatedItems, goToPage } = usePagination<PurchaseOrder>(filteredPOs, 10);
+  const displayPOs = (rawPaginatedItems || []) as PurchaseOrder[];
 
   const getStatusBadge = (status: string) => {
     switch (status?.toUpperCase()) {
@@ -1120,7 +1121,7 @@ export default function PurchaseOrders() {
                   </div>
                 ) : selectedPO ? (
                   <div className="divide-y divide-slate-100 bg-white">
-                    {paginatedItems.map((po) => (
+                    {displayPOs.map((po: PurchaseOrder) => (
                       <div
                         key={po.id}
                         className={`flex items-start gap-3 p-4 cursor-pointer hover:bg-slate-50 transition-colors ${selectedPO && selectedPO.id === po.id ? 'bg-blue-50/50' : ''}`}
@@ -1167,10 +1168,10 @@ export default function PurchaseOrders() {
                             <tr>
                               <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider w-10">
                                 <Checkbox
-                                  checked={selectedPOs.length === paginatedItems.length && paginatedItems.length > 0}
+                                  checked={selectedPOs.length === displayPOs.length && displayPOs.length > 0}
                                   onCheckedChange={(checked) => {
                                     if (checked) {
-                                      setSelectedPOs(paginatedItems.map(po => po.id));
+                                      setSelectedPOs(displayPOs.map(po => po.id));
                                     } else {
                                       setSelectedPOs([]);
                                     }
@@ -1189,8 +1190,8 @@ export default function PurchaseOrders() {
                               <th className="px-4 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider"><Search className="h-3 w-3 inline-block" /></th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
-                            {paginatedItems.map((po) => (
+                          <tbody className="divide-y divide-slate-100">
+                            {displayPOs.map((po: PurchaseOrder) => (
                               <tr
                                 key={po.id}
                                 className={`hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer transition-colors ${selectedPO?.id === po.id ? 'bg-blue-50 dark:bg-blue-900/20' : ''}`}

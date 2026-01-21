@@ -347,6 +347,44 @@ export default function CustomerCreate() {
   const [currencyOpen, setCurrencyOpen] = useState(false);
   const [currencySearch, setCurrencySearch] = useState("");
   const [paymentTermsOpen, setPaymentTermsOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("other_details");
+
+  const form = useForm<CustomerFormValues>({
+    resolver: zodResolver(customerSchema),
+    defaultValues,
+  });
+
+  const tabFields = {
+    other_details: ["taxPreference", "gstTreatment", "placeOfSupply", "exemptionReason", "currency", "paymentTerms"],
+    address: ["billingAddress", "shippingAddress"],
+    contact_persons: ["contactPersons"]
+  };
+
+  const getTabErrors = (tab: keyof typeof tabFields) => {
+    const fields = tabFields[tab];
+    return fields.some(field => {
+      const error = form.formState.errors[field as keyof CustomerFormValues];
+      return !!error;
+    });
+  };
+
+  useEffect(() => {
+    if (form.formState.isSubmitted && !form.formState.isValid) {
+      console.log("Form Validation Errors:", form.formState.errors);
+      toast({
+        title: "Validation Error",
+        description: "Please check the form for missing or invalid fields.",
+        variant: "destructive",
+      });
+      const tabs: (keyof typeof tabFields)[] = ["other_details", "address", "contact_persons"];
+      for (const tab of tabs) {
+        if (getTabErrors(tab)) {
+          setActiveTab(tab);
+          break;
+        }
+      }
+    }
+  }, [form.formState.isSubmitted, form.formState.isValid]);
 
   interface AttachedFile {
     id: string;
@@ -413,11 +451,6 @@ export default function CustomerCreate() {
     if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
     return (bytes / (1024 * 1024)).toFixed(1) + " MB";
   };
-
-  const form = useForm<CustomerFormValues>({
-    resolver: zodResolver(customerSchema),
-    defaultValues,
-  });
 
   const { fields: contactFields, append: appendContact, remove: removeContact } = useFieldArray({
     control: form.control,
@@ -515,6 +548,7 @@ export default function CustomerCreate() {
   }, [exemptionSearch]);
 
   const onSubmit = async (data: CustomerFormValues) => {
+    console.log("Submitting Customer Data:", data);
     setIsSubmitting(true);
     await new Promise((resolve) => setTimeout(resolve, 500));
 
@@ -921,26 +955,35 @@ export default function CustomerCreate() {
               </div>
 
               <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mt-8">
-                <Tabs defaultValue="other_details" className="w-full">
+                <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                   <div className="border-b border-slate-100 bg-slate-50/50 px-6">
                     <TabsList className="w-full justify-start h-auto bg-transparent p-0 rounded-none gap-6">
                       <TabsTrigger
                         value="other_details"
-                        className="rounded-none border-b-2 border-transparent px-2 py-3 data-[state=active]:border-blue-600 data-[state=active]:text-blue-600 data-[state=active]:bg-transparent data-[state=active]:shadow-none shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-transparent hover:bg-transparent transition-none font-medium text-sm text-slate-500"
+                        className="rounded-none border-b-2 border-transparent px-2 py-3 data-[state=active]:border-blue-600 data-[state=active]:text-blue-600 data-[state=active]:bg-transparent data-[state=active]:shadow-none shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-transparent hover:bg-transparent transition-none font-medium text-sm text-slate-500 relative"
                       >
                         Other Details
+                        {getTabErrors("other_details") && (
+                          <span className="absolute top-2 right-0 h-2 w-2 rounded-full bg-red-500 border-2 border-white" />
+                        )}
                       </TabsTrigger>
                       <TabsTrigger
                         value="address"
-                        className="rounded-none border-b-2 border-transparent px-2 py-3 data-[state=active]:border-blue-600 data-[state=active]:text-blue-600 data-[state=active]:bg-transparent data-[state=active]:shadow-none shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-transparent hover:bg-transparent transition-none font-medium text-sm text-slate-500"
+                        className="rounded-none border-b-2 border-transparent px-2 py-3 data-[state=active]:border-blue-600 data-[state=active]:text-blue-600 data-[state=active]:bg-transparent data-[state=active]:shadow-none shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-transparent hover:bg-transparent transition-none font-medium text-sm text-slate-500 relative"
                       >
                         Address
+                        {getTabErrors("address") && (
+                          <span className="absolute top-2 right-0 h-2 w-2 rounded-full bg-red-500 border-2 border-white" />
+                        )}
                       </TabsTrigger>
                       <TabsTrigger
                         value="contact_persons"
-                        className="rounded-none border-b-2 border-transparent px-2 py-3 data-[state=active]:border-blue-600 data-[state=active]:text-blue-600 data-[state=active]:bg-transparent data-[state=active]:shadow-none shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-transparent hover:bg-transparent transition-none font-medium text-sm text-slate-500"
+                        className="rounded-none border-b-2 border-transparent px-2 py-3 data-[state=active]:border-blue-600 data-[state=active]:text-blue-600 data-[state=active]:bg-transparent data-[state=active]:shadow-none shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-transparent hover:bg-transparent transition-none font-medium text-sm text-slate-500 relative"
                       >
                         Contact Persons
+                        {getTabErrors("contact_persons") && (
+                          <span className="absolute top-2 right-0 h-2 w-2 rounded-full bg-red-500 border-2 border-white" />
+                        )}
                       </TabsTrigger>
                     </TabsList>
                   </div>

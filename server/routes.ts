@@ -5,7 +5,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "url";
 import { Buffer } from "buffer";
-import { EmailTriggerService } from "./src/services/emailTriggerService";
+import { EmailTriggerService, type CreateEmailTriggerRequest } from "./src/services/emailTriggerService";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -3143,13 +3143,20 @@ export async function registerRoutes(
         await EmailTriggerService.createTrigger({
           vendorId: vendor.id,
           recipients: recipientEmails,
-          cc: cc,
-          bcc: bcc,
+          ccRecipients: cc,
+          bccRecipients: bcc,
           customSubject: subject,
           customBody: processedBody,
           sendMode: 'immediate',
           attachments: attachments
-        }, { vendor: vendor });
+        }, {
+          vendor: vendor,
+          transaction: {
+            type: 'Statement',
+            number: `Statement-${new Date().toISOString().split('T')[0]}`,
+            total: 0
+          }
+        });
       } catch (emailError) {
         console.error("Failed to trigger vendor statement email sending:", emailError);
         // We still return success but maybe log the error

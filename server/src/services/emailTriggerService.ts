@@ -31,7 +31,8 @@ function readCoreData(filename: string, key: string) {
 export interface CreateEmailTriggerRequest {
   transactionType?: 'invoice' | 'estimate' | 'sales_order' | 'credit_note' | 'payment';
   transactionId?: string;
-  customerId: string;
+  customerId?: string;
+  vendorId?: string;
   recipients: string[];
   ccRecipients?: string[];
   bccRecipients?: string[];
@@ -42,18 +43,26 @@ export interface CreateEmailTriggerRequest {
   userId?: string;
   attachments?: Array<{
     filename: string;
-    content: Buffer;
+    content: string | Buffer;
     contentType?: string;
   }>;
 }
 
 export class EmailGuard {
   static async validate(trigger: CreateEmailTriggerRequest, context: any): Promise<{ allowed: boolean, reason?: string }> {
-    const customers = readCoreData('customers.json', 'customers');
-    const customer = customers.find((c: any) => String(c.id) === String(trigger.customerId));
-
-    if (!customer) return { allowed: false, reason: 'Customer not found' };
-    if (customer.isActive === false) return { allowed: false, reason: 'Customer is inactive' };
+    if (trigger.customerId) {
+      const customers = readCoreData('customers.json', 'customers');
+      const customer = customers.find((c: any) => String(c.id) === String(trigger.customerId));
+      if (!customer) return { allowed: false, reason: 'Customer not found' };
+      if (customer.isActive === false) return { allowed: false, reason: 'Customer is inactive' };
+    } else if (trigger.vendorId) {
+      const vendors = readCoreData('vendors.json', 'vendors');
+      const vendor = vendors.find((v: any) => String(v.id) === String(trigger.vendorId));
+      if (!vendor) return { allowed: false, reason: 'Vendor not found' };
+      if (vendor.status === 'inactive') return { allowed: false, reason: 'Vendor is inactive' };
+    } else {
+      return { allowed: false, reason: 'Neither customer nor vendor specified' };
+    }
 
     if (trigger.recipients.length === 0) return { allowed: false, reason: 'No recipients specified' };
 
@@ -98,21 +107,31 @@ export class EmailTriggerService {
     try {
       console.log(`[EmailTriggerService] Processing immediate send for trigger ${triggerId}`);
       // Resolve recipients
-      const contacts = EmailDataService.getContactPersons(request.customerId);
-      const recipients = contacts.filter((c: any) => request.recipients.includes(c.id));
+      let toEmails: string[] = [];
+      let entityName = 'Customer';
+      let entityInfo: any = null;
 
-      // If no specific contacts found, try using customer email directly if it was passed as ID or if recipients are emails
-      let toEmails = recipients.length > 0 ? recipients.map((r: any) => r.email) : request.recipients.filter((r: any) => r.includes('@'));
+      if (request.customerId) {
+        const contacts = EmailDataService.getContactPersons(request.customerId);
+        const recipients = contacts.filter((c: any) => request.recipients.includes(c.id));
+        toEmails = recipients.length > 0 ? recipients.map((r: any) => r.email) : request.recipients.filter((r: any) => r.includes('@'));
 
-      // Fallback: check if customer has email
-      const customers = readCoreData('customers.json', 'customers');
-      const customer = customers.find((c: any) => String(c.id) === String(request.customerId));
+        const customers = readCoreData('customers.json', 'customers');
+        entityInfo = customers.find((c: any) => String(c.id) === String(request.customerId));
+        entityName = entityInfo?.displayName || entityInfo?.name || 'Customer';
+      } else if (request.vendorId) {
+        // For vendors, we might not have contact persons in the same way, or we use the vendor email directly
+        toEmails = request.recipients.filter((r: any) => r.includes('@'));
+        const vendors = readCoreData('vendors.json', 'vendors');
+        entityInfo = vendors.find((v: any) => String(v.id) === String(request.vendorId));
+        entityName = entityInfo?.displayName || entityInfo?.name || 'Vendor';
+      }
 
       if (toEmails.length === 0) {
-        if (customer && customer.email) {
-          toEmails.push(customer.email);
+        if (entityInfo && entityInfo.email) {
+          toEmails.push(entityInfo.email);
         } else {
-          console.error('[EmailTriggerService] No valid recipient email addresses found for customer:', request.customerId);
+          console.error('[EmailTriggerService] No valid recipient email addresses found for entity:', request.customerId || request.vendorId);
           throw new Error('No valid recipient email addresses found');
         }
       }
@@ -122,8 +141,9 @@ export class EmailTriggerService {
         templateId: request.templateId,
         context: {
           transaction: context.transaction,
-          customer: context.customer || customer,
-          contact: recipients[0] || { name: context.customer?.displayName || customer?.displayName || 'Customer' }
+          customer: context.customer || (request.customerId ? entityInfo : null),
+          vendor: context.vendor || (request.vendorId ? entityInfo : null),
+          contact: { name: entityName }
         },
         customSubject: request.customSubject,
         customBody: request.customBody,

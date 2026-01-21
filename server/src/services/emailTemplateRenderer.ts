@@ -12,6 +12,7 @@ interface RenderContext {
   context: {
     transaction?: any;
     customer?: any;
+    vendor?: any;
     payment?: any;
     contact?: any;
     contacts?: any[];
@@ -33,25 +34,25 @@ export class EmailTemplateRenderer {
    */
   static async render(params: RenderContext): Promise<RenderedEmail> {
     let template;
-    
+
     // Get template from JSON storage
     if (params.templateId) {
       template = EmailDataService.getTemplateById(params.templateId);
     }
-    
+
     // Fallback to default template
     if (!template) {
       template = EmailDataService.getTemplateById('default');
     }
-    
+
     // Use custom or template subject
     const subjectTemplate = params.customSubject || template?.subjectTemplate || 'Document from {{organization.name}}';
     const bodyHtmlTemplate = params.customBody || template?.bodyHtmlTemplate || this.getDefaultHtmlTemplate();
     const bodyTextTemplate = template?.bodyTextTemplate || this.getDefaultTextTemplate();
-    
+
     // Prepare context data
     const context = this.prepareContext(params.context);
-    
+
     // Check if templates are defined to avoid crashes
     const subjectTemplateStr = subjectTemplate || '';
     const bodyHtmlTemplateStr = bodyHtmlTemplate || '';
@@ -61,14 +62,14 @@ export class EmailTemplateRenderer {
     const subjectCompiled = Handlebars.compile(subjectTemplateStr);
     const bodyHtmlCompiled = Handlebars.compile(bodyHtmlTemplateStr);
     const bodyTextCompiled = Handlebars.compile(bodyTextTemplateStr);
-    
+
     return {
       subject: subjectCompiled(context),
       bodyHtml: bodyHtmlCompiled(context),
       bodyText: bodyTextCompiled(context),
     };
   }
-  
+
   /**
    * Prepare context data with helpers
    */
@@ -80,7 +81,7 @@ export class EmailTemplateRenderer {
         currency: 'INR',
       }).format(amount);
     });
-    
+
     Handlebars.registerHelper('formatDate', (date: string | Date) => {
       return new Date(date).toLocaleDateString('en-IN', {
         year: 'numeric',
@@ -88,7 +89,7 @@ export class EmailTemplateRenderer {
         day: 'numeric',
       });
     });
-    
+
     // Add organization info from env
     const enrichedContext = {
       ...context,
@@ -105,7 +106,7 @@ export class EmailTemplateRenderer {
           ...context.transaction,
           total_formatted: this.formatCurrency(context.transaction.total || 0),
           outstanding_formatted: this.formatCurrency(context.transaction.outstanding || 0),
-          due_date_formatted: context.transaction.dueDate 
+          due_date_formatted: context.transaction.dueDate
             ? this.formatDate(context.transaction.dueDate)
             : 'N/A',
         },
@@ -118,10 +119,10 @@ export class EmailTemplateRenderer {
         },
       }),
     };
-    
+
     return enrichedContext;
   }
-  
+
   /**
    * Format currency helper
    */
@@ -131,7 +132,7 @@ export class EmailTemplateRenderer {
       currency: 'INR',
     }).format(amount);
   }
-  
+
   /**
    * Format date helper
    */
@@ -142,7 +143,7 @@ export class EmailTemplateRenderer {
       day: 'numeric',
     });
   }
-  
+
   /**
    * Default HTML template
    */
@@ -212,7 +213,7 @@ export class EmailTemplateRenderer {
 </html>
     `;
   }
-  
+
   /**
    * Default text template
    */

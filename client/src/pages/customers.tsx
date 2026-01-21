@@ -185,6 +185,8 @@ interface Transaction {
   balance: number;
   status: string;
   referenceNumber?: string;
+  paymentNumber?: string;
+  invoiceNumber?: string;
 }
 
 interface SystemMail {
